@@ -12,146 +12,154 @@
   --brd:rgba(56,189,248,.08);--brd2:rgba(56,189,248,.2);
   --t:#e2e8f0;--t2:#8b95a8;--m:#555e70;
   --cy:#22d3ee;--bl:#38bdf8;--up:#ef4444;--dn:#22c55e;
-  --gd:#fbbf24;--or:#fb923c;--r:10px;
-  --nav:52px;--bot:0px;
+  --gd:#fbbf24;--or:#fb923c;--r:12px;
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;background:var(--bg);color:var(--t);height:100vh;overflow:hidden}
+html,body{height:100%;overflow:hidden;font-size:15px}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;background:var(--bg);color:var(--t)}
 
-/* ═══ 全局布局 ═══ */
-.shell{display:flex;height:100vh;overflow:hidden;position:relative;z-index:1}
+/* ═══ 全局：填满整个视窗 ═══ */
+.shell{display:flex;height:100vh;height:100dvh;width:100vw;overflow:hidden;position:relative;z-index:1}
 .shell::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 8% 12%,rgba(34,211,238,.03),transparent 50%),radial-gradient(ellipse at 92% 88%,rgba(56,189,248,.02),transparent 50%);pointer-events:none;z-index:0}
 
-/* ═══ 侧边栏 ═══ */
-.side{width:56px;background:var(--bg2);border-right:1px solid var(--brd);display:flex;flex-direction:column;align-items:center;padding:12px 0;z-index:10;flex-shrink:0;gap:4px}
-.side .logo{font-size:18px;margin-bottom:8px}
-.side .nv{width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:10px;cursor:pointer;transition:all .2s;flex-direction:column;gap:2px}
+/* ═══ 侧边栏（桌面端显示） ═══ */
+.side{width:64px;min-width:64px;background:var(--bg2);border-right:1px solid var(--brd);display:flex;flex-direction:column;align-items:center;padding:14px 0;z-index:10;flex-shrink:0;gap:6px}
+.side .logo{font-size:24px;margin-bottom:12px}
+.side .nv{width:48px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:12px;cursor:pointer;transition:all .2s;flex-direction:column;gap:3px}
 .side .nv:hover{background:rgba(56,189,248,.06)}
 .side .nv.on{background:rgba(34,211,238,.1);color:var(--cy)}
-.side .nv .ni{font-size:17px}
-.side .nv .nt{font-size:8px;color:var(--m);letter-spacing:.3px}
+.side .nv .ni{font-size:20px}
+.side .nv .nt{font-size:9px;color:var(--m);letter-spacing:.3px}
 .side .nv.on .nt{color:var(--cy)}
 
-/* ═══ 主区域 ═══ */
-.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+/* ═══ 主区域：撑满剩余空间 ═══ */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
 
 /* 顶栏 */
-.top{display:flex;justify-content:space-between;align-items:center;padding:8px 16px;border-bottom:1px solid var(--brd);flex-shrink:0;background:rgba(8,12,24,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.top .tt{font-size:15px;font-weight:700}
-.top .info{display:flex;gap:10px;align-items:center;font-size:11px;color:var(--m)}
-.top .dot{width:6px;height:6px;border-radius:50%;background:var(--up);box-shadow:0 0 6px var(--up);animation:pls 2s infinite}
+.top{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;border-bottom:1px solid var(--brd);flex-shrink:0;background:rgba(8,12,24,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.top .tt{font-size:18px;font-weight:700}
+.top .info{display:flex;gap:12px;align-items:center;font-size:13px;color:var(--m)}
+.top .dot{width:8px;height:8px;border-radius:50%;background:var(--up);box-shadow:0 0 8px var(--up);animation:pls 2s infinite}
 @keyframes pls{0%,100%{opacity:1}50%{opacity:.3}}
 
-/* 内容滚动区 */
-.content{flex:1;overflow-y:auto;overflow-x:hidden;padding:12px}
-.content::-webkit-scrollbar{width:3px}
+/* ═══ 内容滚动区：填满主区域剩余空间 ═══ */
+.content{flex:1;overflow-y:auto;overflow-x:hidden;padding:16px 20px;min-height:0}
+.content::-webkit-scrollbar{width:4px}
 .content::-webkit-scrollbar-thumb{background:rgba(56,189,248,.12);border-radius:2px}
 
-/* ═══ 网格布局 ═══ */
-.row{display:grid;gap:10px;margin-bottom:10px}
+/* ═══ 网格布局：自适应撑满 ═══ */
+.row{display:grid;gap:14px;margin-bottom:14px}
 .r2{grid-template-columns:1fr 1fr}
 .r3{grid-template-columns:1fr 1fr 1fr}
-.r12{grid-template-columns:1fr 2fr}
-.r21{grid-template-columns:2fr 1fr}
+.r12{grid-template-columns:2fr 3fr}
+.r21{grid-template-columns:3fr 2fr}
 .r1{grid-template-columns:1fr}
+.row>.c{min-width:0}
 
-/* ═══ 卡片 ═══ */
-.c{background:var(--card);border:1px solid var(--brd);border-radius:var(--r);padding:14px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);overflow:hidden;transition:border-color .2s}
+/* ═══ 卡片：自动撑满网格格子 ═══ */
+.c{background:var(--card);border:1px solid var(--brd);border-radius:var(--r);padding:18px 20px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);overflow:hidden;transition:border-color .2s;display:flex;flex-direction:column}
 .c:hover{border-color:var(--brd2)}
-.ct{font-size:11px;font-weight:600;color:var(--t2);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;letter-spacing:.3px}
-.ct .badge{padding:2px 8px;border-radius:8px;font-size:9px;font-weight:600}
+.ct{font-size:15px;font-weight:600;color:var(--t2);margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;letter-spacing:.3px}
+.ct .badge{padding:3px 10px;border-radius:10px;font-size:11px;font-weight:600}
+
+/* 卡片内容撑满 */
+.c>div:last-child,.c>table,.c>div:last-child{flex:1}
 
 /* ═══ 指数卡 ═══ */
-.idx{text-align:center;padding:10px 4px}
-.idx .il{font-size:10px;color:var(--m);letter-spacing:.5px}
-.idx .iv{font-size:20px;font-weight:700;margin:4px 0;font-variant-numeric:tabular-nums}
-.idx .ic{font-size:12px;font-weight:600}
+.idx{text-align:center;padding:14px 8px}
+.idx .il{font-size:13px;color:var(--m);letter-spacing:.5px}
+.idx .iv{font-size:28px;font-weight:700;margin:6px 0;font-variant-numeric:tabular-nums}
+.idx .ic{font-size:16px;font-weight:600}
 
-/* ═══ 涨停板横滑 ═══ */
-.lim-row{display:flex;gap:6px;overflow-x:auto;padding:2px 0}
+/* ═══ 涨停板：横向滚动撑满宽度 ═══ */
+.lim-row{display:flex;gap:8px;overflow-x:auto;padding:4px 0;flex:1;align-items:stretch}
 .lim-row::-webkit-scrollbar{display:none}
-.lim{flex:0 0 110px;background:rgba(239,68,68,.04);border:1px solid rgba(239,68,68,.1);border-radius:8px;padding:8px 10px}
-.lim .ln{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lim .lc{font-size:9px;color:var(--m);font-family:monospace;margin-top:1px}
-.lim .lp{font-size:13px;font-weight:700;color:var(--up);margin-top:3px}
-.lim .ld{font-size:8px;color:var(--m)}
-.lb{display:inline-block;padding:1px 5px;border-radius:6px;font-size:8px;font-weight:700;background:rgba(239,68,68,.1);color:var(--up);border:1px solid rgba(239,68,68,.2);margin-top:2px}
+.lim{flex:0 0 140px;background:rgba(239,68,68,.04);border:1px solid rgba(239,68,68,.1);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;justify-content:center}
+.lim .ln{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lim .lc{font-size:11px;color:var(--m);font-family:monospace;margin-top:2px}
+.lim .lp{font-size:16px;font-weight:700;color:var(--up);margin-top:4px}
+.lim .ld{font-size:10px;color:var(--m)}
+.lb{display:inline-block;padding:2px 8px;border-radius:8px;font-size:10px;font-weight:700;background:rgba(239,68,68,.1);color:var(--up);border:1px solid rgba(239,68,68,.2);margin-top:3px}
 
 /* ═══ 选股卡片 ═══ */
-.pk{background:var(--card);border:1px solid var(--brd);border-radius:var(--r);padding:10px;transition:all .2s;position:relative;overflow:hidden}
+.pk{background:var(--card);border:1px solid var(--brd);border-radius:var(--r);padding:14px 16px;transition:all .2s;position:relative;overflow:hidden}
 .pk::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--bl),transparent);opacity:0}
 .pk:active{transform:scale(.98)}
 .pk.ft{border-color:rgba(251,191,36,.15)}
 .pk.ft::before{background:linear-gradient(90deg,transparent,var(--gd),transparent);opacity:1}
-.pk .pn{font-size:13px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
-.pk .pp{font-size:10px;color:var(--t2);margin:3px 0 6px}
+.pk .pn{font-size:16px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.pk .pp{font-size:13px;color:var(--t2);margin:5px 0 8px}
 .pk .pp b{color:var(--up);font-weight:700}
-.pk .ps{display:flex;gap:3px}
-.pk .ps>div{flex:1;text-align:center;padding:3px 0;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.03);border-radius:4px}
-.pk .ps .sl{font-size:7px;color:var(--m)}
-.pk .ps .sv{font-size:12px;font-weight:700;margin-top:1px}
-.pk .pt{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
-.pk .pt span{padding:1px 5px;background:rgba(34,211,238,.05);color:var(--cy);border:1px solid rgba(34,211,238,.1);border-radius:3px;font-size:8px}
-
-/* ═══ 复盘 ═══ */
-.pf-row{display:flex;gap:4px}
-.pf{flex:1;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.03);border-radius:6px;padding:6px;text-align:center}
-.pf .fl{font-size:8px;color:var(--m)}
-.pf .fv{font-size:14px;font-weight:700;margin:2px 0}
-.pf .fs{font-size:8px;color:var(--t2)}
+.pk .ps{display:flex;gap:4px}
+.pk .ps>div{flex:1;text-align:center;padding:6px 0;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.03);border-radius:6px}
+.pk .ps .sl{font-size:10px;color:var(--m)}
+.pk .ps .sv{font-size:15px;font-weight:700;margin-top:2px}
+.pk .pt{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.pk .pt span{padding:2px 8px;background:rgba(34,211,238,.05);color:var(--cy);border:1px solid rgba(34,211,238,.1);border-radius:4px;font-size:11px}
 
 /* ═══ 监控表 ═══ */
-.mtbl{width:100%;border-collapse:collapse;font-size:11px}
-.mtbl th{text-align:left;padding:5px 6px;color:var(--m);font-size:9px;border-bottom:1px solid var(--brd);position:sticky;top:0;background:var(--bg2)}
-.mtbl td{padding:5px 6px;border-bottom:1px solid rgba(56,189,248,.04)}
+.mtbl{width:100%;border-collapse:collapse;font-size:13px}
+.mtbl th{text-align:left;padding:8px 10px;color:var(--m);font-size:11px;border-bottom:1px solid var(--brd);position:sticky;top:0;background:rgba(14,20,40,.95)}
+.mtbl td{padding:8px 10px;border-bottom:1px solid rgba(56,189,248,.04)}
+
+/* ═══ 复盘 ═══ */
+.pf-row{display:flex;gap:8px}
+.pf{flex:1;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.03);border-radius:8px;padding:10px 8px;text-align:center}
+.pf .fl{font-size:11px;color:var(--m)}
+.pf .fv{font-size:20px;font-weight:700;margin:3px 0}
+.pf .fs{font-size:10px;color:var(--t2)}
 
 /* ═══ 颜色 ═══ */
 .up{color:var(--up)}.dn{color:var(--dn)}.gold{color:var(--gd)}.blue{color:var(--bl)}.cy{color:var(--cy)}.or{color:var(--or)}.muted{color:var(--m)}
-.sb{display:inline-flex;align-items:center;justify-content:center;min-width:26px;padding:1px 5px;border-radius:5px;font-size:10px;font-weight:700;background:rgba(56,189,248,.08);color:var(--bl);border:1px solid rgba(56,189,248,.2)}
+.sb{display:inline-flex;align-items:center;justify-content:center;min-width:32px;padding:2px 8px;border-radius:8px;font-size:13px;font-weight:700;background:rgba(56,189,248,.08);color:var(--bl);border:1px solid rgba(56,189,248,.2)}
 .sb.gd{background:rgba(251,191,36,.08);color:var(--gd);border-color:rgba(251,191,36,.2)}
 
 /* ═══ 加载 ═══ */
-.spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(34,211,238,.15);border-top-color:var(--cy);border-radius:50%;animation:sp .7s linear infinite}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid rgba(34,211,238,.15);border-top-color:var(--cy);border-radius:50%;animation:sp .7s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
-.skel{background:linear-gradient(90deg,rgba(255,255,255,.02) 25%,rgba(255,255,255,.04) 50%,rgba(255,255,255,.02) 75%);background-size:200% 100%;animation:sh 1.5s infinite;border-radius:6px}
+.skel{background:linear-gradient(90deg,rgba(255,255,255,.02) 25%,rgba(255,255,255,.04) 50%,rgba(255,255,255,.02) 75%);background-size:200% 100%;animation:sh 1.5s infinite;border-radius:8px}
 @keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
-.empty{text-align:center;padding:20px;color:var(--m);font-size:11px}
+.empty{text-align:center;padding:24px;color:var(--m);font-size:13px}
 
 /* ═══ 底部操作栏 ═══ */
-.btm{display:flex;gap:6px;padding:8px 12px;border-top:1px solid var(--brd);flex-shrink:0;background:rgba(8,12,24,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.btm input{flex:1;padding:7px 10px;font-size:12px;border-radius:6px;background:rgba(255,255,255,.04);border:1px solid var(--brd);color:var(--t);outline:none}
+.btm{display:flex;gap:8px;padding:10px 20px;border-top:1px solid var(--brd);flex-shrink:0;background:rgba(8,12,24,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.btm input{flex:1;padding:9px 14px;font-size:14px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid var(--brd);color:var(--t);outline:none}
 .btm input:focus{border-color:var(--cy)}
-.btm button{padding:7px 12px;border-radius:6px;font-size:11px;font-weight:600;border:1px solid var(--brd);white-space:nowrap;transition:all .15s}
+.btm button{padding:9px 18px;border-radius:8px;font-size:14px;font-weight:600;border:1px solid var(--brd);white-space:nowrap;transition:all .15s}
 .btm button:active{transform:scale(.95)}
 .btm .bp{background:rgba(34,211,238,.08);color:var(--cy);border-color:rgba(34,211,238,.2)}
 .btm .bg{background:rgba(251,191,36,.08);color:var(--gd);border-color:rgba(251,191,36,.2)}
 .btm .bm{background:rgba(255,255,255,.03);color:var(--m)}
 
 /* ═══ 复盘弹层 ═══ */
-.hist-mask{display:none;position:fixed;inset:0;z-index:500;background:rgba(8,12,24,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);overflow-y:auto;padding:16px}
+.hist-mask{display:none;position:fixed;inset:0;z-index:500;background:rgba(8,12,24,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);overflow-y:auto;padding:20px}
 .hist-mask.show{display:block;animation:fadeIn .2s}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-.hist-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;position:sticky;top:0;padding:4px 0;z-index:1}
-.hist-hdr .ht{font-size:16px;font-weight:700}
-.hist-hdr button{padding:6px 14px;border-radius:6px;font-size:12px;background:rgba(255,255,255,.06);color:var(--t2);border:1px solid var(--brd)}
-.dt-head{display:grid;grid-template-columns:55px 52px 1fr 48px 48px 52px 32px;gap:4px;padding:6px 8px;font-size:9px;color:var(--m);border-bottom:1px solid var(--brd)}
-.dt-row{display:grid;grid-template-columns:55px 52px 1fr 48px 48px 52px 32px;gap:4px;padding:7px 8px;font-size:11px;border-bottom:1px solid rgba(56,189,248,.04)}
+.hist-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;position:sticky;top:0;padding:6px 0;z-index:1}
+.hist-hdr .ht{font-size:20px;font-weight:700}
+.hist-hdr button{padding:8px 16px;border-radius:8px;font-size:14px;background:rgba(255,255,255,.06);color:var(--t2);border:1px solid var(--brd)}
+.dt-head{display:grid;grid-template-columns:65px 60px 1fr 60px 60px 65px 40px;gap:6px;padding:8px 10px;font-size:11px;color:var(--m);border-bottom:1px solid var(--brd)}
+.dt-row{display:grid;grid-template-columns:65px 60px 1fr 60px 60px 65px 40px;gap:6px;padding:10px;font-size:13px;border-bottom:1px solid rgba(56,189,248,.04)}
 
 /* ═══ 页面切换 ═══ */
 .page{display:none}
 .page.on{display:block}
 
-/* ═══ 手机适配 ═══ */
+/* ═══ 手机端适配 ═══ */
 @media(max-width:767px){
+  html,body{font-size:14px}
   .side{display:none}
   .shell{flex-direction:column}
   .main{height:100vh;height:100dvh}
   .r2,.r12,.r21{grid-template-columns:1fr}
-  .content{padding:10px}
-  .top .tt{font-size:14px}
-}
-@media(max-width:400px){
   .r3{grid-template-columns:1fr 1fr}
+  .content{padding:12px}
+  .top{padding:8px 14px}
+  .top .tt{font-size:16px}
+  .btm{padding:8px 12px}
+  .idx .iv{font-size:22px}
+  .pk .pn{font-size:14px}
+  .pk .ps .sv{font-size:13px}
 }
 </style>
 </head>
@@ -168,7 +176,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;backg
   </div>
 
   <div class="main">
-    <!-- ═══ 顶栏 ═══ -->
     <div class="top">
       <div class="tt">A股超短线监控</div>
       <div class="info">
@@ -177,44 +184,40 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;backg
       </div>
     </div>
 
-    <!-- ═══ 内容区 ═══ -->
     <div class="content" id="content">
 
-      <!-- ===== 总览页 ===== -->
+      <!-- ══════ 总览页 ══════ -->
       <div class="page on" id="pg-dash">
-        <!-- 第一行：三大指数 -->
+        <!-- 指数 -->
         <div class="row r3" id="idxBox">
-          <div class="c idx skel" style="height:70px"></div>
-          <div class="c idx skel" style="height:70px"></div>
-          <div class="c idx skel" style="height:70px"></div>
+          <div class="c idx skel" style="height:80px"></div>
+          <div class="c idx skel" style="height:80px"></div>
+          <div class="c idx skel" style="height:80px"></div>
         </div>
-
-        <!-- 第二行：涨停板 -->
-        <div class="c" style="margin-bottom:10px">
+        <!-- 涨停板 -->
+        <div class="c" style="margin-bottom:14px">
           <div class="ct"><span>🔥 涨停板</span><span class="badge" id="limBadge" style="background:rgba(239,68,68,.08);color:var(--up);border:1px solid rgba(239,68,68,.2)">加载中</span></div>
-          <div class="lim-row" id="limBox"><div class="skel" style="height:50px;width:110px;flex:0 0 110px"></div></div>
+          <div class="lim-row" id="limBox"><div class="skel" style="height:60px;width:140px;flex:0 0 140px"></div></div>
         </div>
-
-        <!-- 第三行：左-精选 / 右-监控 -->
+        <!-- 精选 + 监控 -->
         <div class="row r12">
           <div class="c">
-            <div class="ct"><span>◇ 今日精选</span><span id="pickStatus" style="font-size:9px"><span class="spin"></span></span></div>
-            <div id="pkBox"><div class="skel" style="height:160px"></div></div>
+            <div class="ct"><span>◇ 今日精选</span><span id="pickStatus" style="font-size:11px"><span class="spin"></span></span></div>
+            <div id="pkBox"><div class="skel" style="height:200px"></div></div>
           </div>
           <div class="c">
-            <div class="ct"><span>◎ 实时监控</span><span style="font-size:9px;color:var(--up)">● 实时</span></div>
-            <div style="overflow-x:auto">
+            <div class="ct"><span>◎ 实时监控</span><span style="font-size:11px;color:var(--up)">● 实时</span></div>
+            <div style="overflow-x:auto;flex:1">
               <table class="mtbl"><thead><tr><th>代码</th><th>名称</th><th>现价</th><th>涨跌</th><th>成交额</th></tr></thead>
               <tbody id="watchTb"></tbody></table>
             </div>
           </div>
         </div>
-
-        <!-- 第四行：左-复盘 / 右-预警 -->
+        <!-- 复盘 + 预警 -->
         <div class="row r2">
           <div class="c">
-            <div class="ct"><span>◈ 30日复盘</span><span style="cursor:pointer;color:var(--cy);font-size:9px" onclick="openHist()">详情 →</span></div>
-            <div class="pf-row" id="perfBox"><div class="skel" style="height:44px"></div></div>
+            <div class="ct"><span>◈ 30日复盘</span><span style="cursor:pointer;color:var(--cy);font-size:11px" onclick="openHist()">详情 →</span></div>
+            <div class="pf-row" id="perfBox"><div class="skel" style="height:50px"></div></div>
           </div>
           <div class="c">
             <div class="ct"><span>△ 最新预警</span></div>
@@ -223,22 +226,22 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;backg
         </div>
       </div>
 
-      <!-- ===== 精选页 ===== -->
+      <!-- ══════ 精选页 ══════ -->
       <div class="page" id="pg-picks">
-        <div class="ct" style="margin-bottom:10px;font-size:14px">
-          <span>◇ 超短线精选</span>
-          <button class="btn" onclick="doScreener()" style="padding:6px 14px;border-radius:6px;font-size:12px;font-weight:600;background:rgba(34,211,238,.08);color:var(--cy);border:1px solid rgba(34,211,238,.2)">⟳ 刷新选股</button>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+          <div style="font-size:18px;font-weight:700">◇ 超短线精选</div>
+          <button onclick="doScreener()" style="padding:8px 18px;border-radius:8px;font-size:14px;font-weight:600;background:rgba(34,211,238,.08);color:var(--cy);border:1px solid rgba(34,211,238,.2)">⟳ 刷新选股</button>
         </div>
         <div class="row r2" id="picksAll"></div>
       </div>
 
-      <!-- ===== 监控页 ===== -->
+      <!-- ══════ 监控页 ══════ -->
       <div class="page" id="pg-mono">
-        <div style="display:flex;gap:8px;margin-bottom:10px">
-          <input id="addCode" placeholder="输入代码如600519" style="flex:1;padding:8px 12px;font-size:13px;border-radius:6px;background:rgba(255,255,255,.04);border:1px solid var(--brd);color:var(--t);outline:none">
-          <button onclick="addWatch()" style="padding:8px 14px;border-radius:6px;font-size:12px;font-weight:600;background:rgba(34,211,238,.08);color:var(--cy);border:1px solid rgba(34,211,238,.2)">+ 添加</button>
+        <div style="display:flex;gap:10px;margin-bottom:14px">
+          <input id="addCode" placeholder="输入代码如 600519" style="flex:1;padding:10px 14px;font-size:14px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid var(--brd);color:var(--t);outline:none">
+          <button onclick="addWatch()" style="padding:10px 18px;border-radius:8px;font-size:14px;font-weight:600;background:rgba(34,211,238,.08);color:var(--cy);border:1px solid rgba(34,211,238,.2)">+ 添加</button>
         </div>
-        <div class="c">
+        <div class="c" style="flex:1">
           <div style="overflow-x:auto">
             <table class="mtbl"><thead><tr><th>代码</th><th>名称</th><th>现价</th><th>涨跌</th><th>成交额</th><th>换手</th></tr></thead>
             <tbody id="watchTb2"></tbody></table>
@@ -246,12 +249,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;backg
         </div>
       </div>
 
-      <!-- ===== 设置页 ===== -->
+      <!-- ══════ 设置页 ══════ -->
       <div class="page" id="pg-sets">
         <div class="row r2">
           <div class="c">
             <div class="ct">📊 选股策略</div>
-            <div style="font-size:12px;color:var(--t2);line-height:2">
+            <div style="font-size:14px;color:var(--t2);line-height:2.2">
               <div>🎯 策略类型：<b class="up">超短线 T+1</b></div>
               <div>📈 动量评分：<b>40%</b> 涨幅区间、MACD金叉、KDJ金叉</div>
               <div>📊 量价评分：<b>35%</b> 换手率、量比、成交额、收盘位置</div>
@@ -260,26 +263,25 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;backg
           </div>
           <div class="c">
             <div class="ct">🚫 排除规则</div>
-            <div style="font-size:12px;color:var(--t2);line-height:2">
+            <div style="font-size:14px;color:var(--t2);line-height:2.2">
               <div>❌ 创业板（30开头）</div>
               <div>❌ 科创板（68开头）</div>
               <div>❌ ST股、退市股</div>
-              <div>❌ 停牌、成交额<500万</div>
-              <div>❌ 跌幅>3%、已涨停</div>
+              <div>❌ 停牌、成交额&lt;500万</div>
+              <div>❌ 跌幅&gt;3%、已涨停</div>
             </div>
           </div>
         </div>
-        <div class="c" style="margin-top:10px">
+        <div class="c" style="margin-top:14px">
           <div class="ct">🗑️ 数据管理</div>
-          <div style="display:flex;gap:8px;margin-top:6px">
-            <button onclick="if(confirm('确定清除？')){localStorage.removeItem('as_h');localStorage.removeItem('as_today');alert('已清除')}" style="padding:8px 16px;border-radius:6px;font-size:12px;background:rgba(239,68,68,.08);color:var(--up);border:1px solid rgba(239,68,68,.2)">清除历史数据</button>
-            <button onclick="if(confirm('确定清空？')){localStorage.removeItem('as_w');location.reload()}" style="padding:8px 16px;border-radius:6px;font-size:12px;background:rgba(255,255,255,.04);color:var(--m);border:1px solid var(--brd)">清空监控列表</button>
+          <div style="display:flex;gap:10px;margin-top:8px">
+            <button onclick="if(confirm('确定清除？')){localStorage.removeItem('as_h');localStorage.removeItem('as_today');alert('已清除')}" style="padding:10px 20px;border-radius:8px;font-size:14px;background:rgba(239,68,68,.08);color:var(--up);border:1px solid rgba(239,68,68,.2)">清除历史数据</button>
+            <button onclick="if(confirm('确定清空？')){localStorage.removeItem('as_w');location.reload()}" style="padding:10px 20px;border-radius:8px;font-size:14px;background:rgba(255,255,255,.04);color:var(--m);border:1px solid var(--brd)">清空监控列表</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- ═══ 底部 ═══ -->
     <div class="btm">
       <input id="addCode2" placeholder="输入代码如600519" inputmode="numeric">
       <button class="bp" onclick="addWatch2()">+监控</button>
@@ -299,183 +301,44 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;backg
 </div>
 
 <script>
-/* ═══════════════════════════════════════════
-   A股超短线监控 - 布局优化版
-   ═══════════════════════════════════════════ */
-
-// ── 股票池（仅主板）──
-const POOL=[
-'600519','601318','600036','601166','600030','600900','601888','600000','601169','600016',
-'601288','601988','601398','601939','601857','600028','600019','601088','600887','600276',
-'601668','601601','601328','600585','601628','601211','601818','601998','600309','600031',
-'000858','000568','002304','000596','603288','000333','000651','002032','002050','002507',
-'600809','603589','002714','002311','600132','000895','002568','000869','603369',
-'002415','002475','002230','002049','002371','002607','600570','600588','002352','603501',
-'600436','002460','002241','002179','002185','603986','002261','603019',
-'002594','002074','600438','002812','002709','002850','601689','002756','600089',
-'000661','600196','603259','600332','000963','002001','000538','002252','600085',
-'601336','601319','600016','601818','600893','600760','601989','601698','600118',
-'000768','600862','002025','601611','600316','601127','600166','000338','601012'
-];
+/* ═══════════════════════════════════════════ */
+const POOL=['600519','601318','600036','601166','600030','600900','601888','600000','601169','600016','601288','601988','601398','601939','601857','600028','600019','601088','600887','600276','601668','601601','601328','600585','601628','601211','601818','601998','600309','600031','000858','000568','002304','000596','603288','000333','000651','002032','002050','002507','600809','603589','002714','002311','600132','000895','002568','000869','603369','002415','002475','002230','002049','002371','002607','600570','600588','002352','603501','600436','002460','002241','002179','002185','603986','002261','603019','002594','002074','600438','002812','002709','002850','601689','002756','600089','000661','600196','603259','600332','000963','002001','000538','002252','600085','601336','601319','600016','601818','600893','600760','601989','601698','600118','000768','600862','002025','601611','600316','601127','600166','000338','601012'];
 const U=[...new Set(POOL)];
 let allQ={};
 
-// ═══ JSONP ═══
 function loadQ(codes){return new Promise(r=>{const s=document.createElement('script');const t=setTimeout(()=>{s.remove();r({})},6000);const tc=codes.map(c=>(c[0]==='6'?'sh':'sz')+c);s.src='https://qt.gtimg.cn/q='+tc.join(',');s.onload=()=>{clearTimeout(t);const R={};codes.forEach((c,i)=>{const v=window['v_'+tc[i]];if(v){R[c]=parse(v);delete window['v_'+tc[i]]}});s.remove();r(R)};s.onerror=()=>{clearTimeout(t);s.remove();r({})};document.head.appendChild(s)})}
 function parse(raw){const m=raw.match(/"(.+)"/);if(!m)return null;const f=m[1].split('~');if(f.length<50)return null;return{code:f[2],name:f[1].replace(/\s/g,''),price:+f[3]||0,prevClose:+f[4]||0,volume:parseInt(f[6])||0,high:+f[33]||0,low:+f[34]||0,amount:+f[37]||0,changePct:+f[32]||0,turnover:+f[38]||0,pe:+f[39]||0}}
 function loadK(code,days){return new Promise(r=>{const vn='_k'+Math.random().toString(36).slice(2,7);const tc=(code[0]==='6'?'sh':'sz')+code;const s=document.createElement('script');s.src=`https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?_var=${vn}&param=${tc},day,,,${days},qfq`;s.onload=()=>{const d=window[vn];delete window[vn];s.remove();if(d?.data?.[tc]){const kl=d.data[tc].qfqday||d.data[tc].day||[];r(kl.map(k=>({date:k[0],open:+k[1],close:+k[2],high:+k[3],low:+k[4],vol:+k[5]})))}else r([])};s.onerror=()=>{s.remove();r([])};document.head.appendChild(s)})}
 
-// ═══ 指标 ═══
 function _ema(d,p){const k=2/(p+1),r=[d[0]];for(let i=1;i<d.length;i++)r.push(d[i]*k+r[i-1]*(1-k));return r}
 function _sma(d,p){return d.map((_,i)=>i<p-1?null:d.slice(i-p+1,i+1).reduce((a,b)=>a+b,0)/p).filter(v=>v!==null)}
 
-function fastScore(q){
-  let s=0;const R=[];
-  const{changePct:c,turnover:t,amount:a,price:p,high:h,low:l,prevClose:pc}=q;
-  if(pc<=0||p<=0)return{score:0,reasons:[]};
-  if(c>=3&&c<7){s+=25;R.push('涨幅启动')}
-  else if(c>=7&&c<9.8){s+=18;R.push('强势上涨')}
-  else if(c>=1&&c<3){s+=12;R.push('温和上涨')}
-  else if(c>=.3){s+=5}
-  if(t>=3&&t<10){s+=18;R.push('活跃换手')}
-  else if(t>=10){s+=8;R.push('高换手')}
-  if(a>=50000){s+=15;R.push('大资金')}
-  else if(a>=20000){s+=10;R.push('资金流入')}
-  if(h>l){const pos=(p-l)/(h-l);if(pos>.8){s+=18;R.push('收盘高位')}else if(pos>.6){s+=8}}
-  const limP=pc*1.10;if(p>=limP*.97){s+=12;R.push('接近涨停')}
-  return{score:s,reasons:R};
-}
+function fastScore(q){let s=0;const R=[];const{changePct:c,turnover:t,amount:a,price:p,high:h,low:l,prevClose:pc}=q;if(pc<=0||p<=0)return{score:0,reasons:[]};if(c>=3&&c<7){s+=25;R.push('涨幅启动')}else if(c>=7&&c<9.8){s+=18;R.push('强势上涨')}else if(c>=1&&c<3){s+=12;R.push('温和上涨')}else if(c>=.3){s+=5}if(t>=3&&t<10){s+=18;R.push('活跃换手')}else if(t>=10){s+=8;R.push('高换手')}if(a>=50000){s+=15;R.push('大资金')}else if(a>=20000){s+=10;R.push('资金流入')}if(h>l){const pos=(p-l)/(h-l);if(pos>.8){s+=18;R.push('收盘高位')}else if(pos>.6){s+=8}}const limP=pc*1.10;if(p>=limP*.97){s+=12;R.push('接近涨停')}return{score:s,reasons:R}}
 
-async function detailScore(code,fast){
-  const klines=await loadK(code,60);
-  if(klines.length<20)return fast;
-  let s=fast.score;const R=[...fast.reasons];
-  const c=klines.map(k=>k.close),h=klines.map(k=>k.high),l=klines.map(k=>k.low),v=klines.map(k=>k.vol);
-  // MACD
-  const e12=_ema(c,12),e26=_ema(c,26);const dif=e12.map((v,i)=>v-e26[i]),dea=_ema(dif,9);
-  if(dif.length>=2){if(dif[dif.length-1]>dea[dea.length-1]&&dif[dif.length-2]<=dea[dea.length-2]){s+=28;R.push('MACD金叉')}else if(dif[dif.length-1]>dea[dea.length-1]){s+=8}}
-  // RSI
-  const dd=[];for(let i=1;i<c.length;i++)dd.push(c[i]-c[i-1]);
-  if(dd.length>=14){let ag=dd.slice(0,14).reduce((a,b)=>a+(b>0?b:0),0)/14,al=dd.slice(0,14).reduce((a,b)=>a+(b<0?-b:0),0)/14;for(let i=14;i<dd.length;i++){ag=(ag*13+(dd[i]>0?dd[i]:0))/14;al=(al*13+(dd[i]<0?-dd[i]:0))/14}const rsi=al===0?100:100-100/(1+ag/al);if(rsi>=40&&rsi<=60){s+=18;R.push('RSI健康')}else if(rsi>=30&&rsi<40){s+=10;R.push('RSI超卖')}}
-  // KDJ
-  if(h.length>=9){const kv=[],dv=[];let pk=50,pd=50;for(let i=8;i<h.length;i++){const mh=Math.max(...h.slice(i-8,i+1)),ml=Math.min(...l.slice(i-8,i+1));const rsv=mh===ml?50:(c[i]-ml)/(mh-ml)*100;pk=2/3*pk+1/3*rsv;pd=2/3*pd+1/3*pk;kv.push(pk);dv.push(pd)}if(kv.length>=2&&kv[kv.length-1]>dv[dv.length-1]&&kv[kv.length-2]<=dv[dv.length-2]&&kv[kv.length-1]<80){s+=22;R.push('KDJ金叉')}}
-  // 均线
-  if(c.length>=20){const m5=_sma(c,5).pop(),m10=_sma(c,10).pop(),m20=_sma(c,20).pop(),lp=c[c.length-1];if(lp>m5&&m5>m10&&m10>m20){s+=18;R.push('均线多头')}}
-  // 量比
-  if(v.length>=6){const avg=v.slice(-6,-1).reduce((a,b)=>a+b,0)/5;if(avg>0){const vr=v[v.length-1]/avg;if(vr>=1.5&&vr<3){s+=14;R.push('放量'+vr.toFixed(1)+'倍')}else if(vr>=3){s+=8;R.push('巨量')}}}
-  // 布林
-  if(c.length>=20){const bm=_sma(c,20);const sd=c.slice(-20);const m=bm[bm.length-1];const std=Math.sqrt(sd.reduce((a,b)=>a+(b-m)**2,0)/20);if(m>0&&(2*std)/m<.06){s+=12;R.push('布林收窄')}}
-  return{score:s,reasons:R};
-}
+async function detailScore(code,fast){const klines=await loadK(code,60);if(klines.length<20)return fast;let s=fast.score;const R=[...fast.reasons];const c=klines.map(k=>k.close),h=klines.map(k=>k.high),l=klines.map(k=>k.low),v=klines.map(k=>k.vol);const e12=_ema(c,12),e26=_ema(c,26);const dif=e12.map((v,i)=>v-e26[i]),dea=_ema(dif,9);if(dif.length>=2){if(dif[dif.length-1]>dea[dea.length-1]&&dif[dif.length-2]<=dea[dea.length-2]){s+=28;R.push('MACD金叉')}else if(dif[dif.length-1]>dea[dea.length-1]){s+=8}}const dd=[];for(let i=1;i<c.length;i++)dd.push(c[i]-c[i-1]);if(dd.length>=14){let ag=dd.slice(0,14).reduce((a,b)=>a+(b>0?b:0),0)/14,al=dd.slice(0,14).reduce((a,b)=>a+(b<0?-b:0),0)/14;for(let i=14;i<dd.length;i++){ag=(ag*13+(dd[i]>0?dd[i]:0))/14;al=(al*13+(dd[i]<0?-dd[i]:0))/14}const rsi=al===0?100:100-100/(1+ag/al);if(rsi>=40&&rsi<=60){s+=18;R.push('RSI健康')}else if(rsi>=30&&rsi<40){s+=10;R.push('RSI超卖')}}if(h.length>=9){const kv=[],dv=[];let pk=50,pd=50;for(let i=8;i<h.length;i++){const mh=Math.max(...h.slice(i-8,i+1)),ml=Math.min(...l.slice(i-8,i+1));const rsv=mh===ml?50:(c[i]-ml)/(mh-ml)*100;pk=2/3*pk+1/3*rsv;pd=2/3*pd+1/3*pk;kv.push(pk);dv.push(pd)}if(kv.length>=2&&kv[kv.length-1]>dv[dv.length-1]&&kv[kv.length-2]<=dv[dv.length-2]&&kv[kv.length-1]<80){s+=22;R.push('KDJ金叉')}}if(c.length>=20){const m5=_sma(c,5).pop(),m10=_sma(c,10).pop(),m20=_sma(c,20).pop(),lp=c[c.length-1];if(lp>m5&&m5>m10&&m10>m20){s+=18;R.push('均线多头')}}if(v.length>=6){const avg=v.slice(-6,-1).reduce((a,b)=>a+b,0)/5;if(avg>0){const vr=v[v.length-1]/avg;if(vr>=1.5&&vr<3){s+=14;R.push('放量'+vr.toFixed(1)+'倍')}else if(vr>=3){s+=8;R.push('巨量')}}}if(c.length>=20){const bm=_sma(c,20);const sd=c.slice(-20);const m=bm[bm.length-1];const std=Math.sqrt(sd.reduce((a,b)=>a+(b-m)**2,0)/20);if(m>0&&(2*std)/m<.06){s+=12;R.push('布林收窄')}}return{score:s,reasons:R}}
 
-// ═══ 选股引擎 ═══
-async function runScreener(){
-  const el=document.getElementById('pickStatus');
-  if(el)el.innerHTML='<span class="spin"></span>';
-  let all={};
-  for(let i=0;i<U.length;i+=60){Object.assign(all,await loadQ(U.slice(i,i+60)));await new Promise(r=>setTimeout(r,80))}
-  allQ=all;
-  const pool=Object.values(all).filter(q=>{if(!q||q.price<=0||q.prevClose<=0)return false;if(q.name.includes('ST')||q.name.includes('退市'))return false;if(q.volume<=0||q.amount<500||q.changePct<-3||q.changePct>=9.8)return false;return true});
-  const fast=pool.map(q=>({q,...fastScore(q)})).sort((a,b)=>b.score-a.score);
-  const scored=[];
-  for(const item of fast.slice(0,20)){const d=await detailScore(item.q.code,{score:item.score,reasons:item.reasons});scored.push({q:item.q,score:d.score,reasons:d.reasons});await new Promise(r=>setTimeout(r,60))}
-  scored.sort((a,b)=>b.score-a.score);
-  const today=new Date().toISOString().split('T')[0];
-  const mk=s=>({code:s.q.code,name:s.q.name,score:s.score,price:s.q.price,changePct:s.q.changePct,turnover:s.q.turnover,amount:s.q.amount,reasons:s.reasons.slice(0,4)});
-  const data={date:today,featured:scored.slice(0,2).map(mk),candidates:scored.slice(2,5).map(mk),savedAt:Date.now()};
-  const hist=JSON.parse(localStorage.getItem('as_h')||'[]');
-  localStorage.setItem('as_h',JSON.stringify(hist.filter(h=>h.date!==today&&h.savedAt>Date.now()-30*86400000).concat([data])));
-  localStorage.setItem('as_today',JSON.stringify(data));
-  if(el)el.innerHTML=`<span style="color:var(--up)">●</span> ${data.featured.length+data.candidates.length}只`;
-  renderPicks(data);
-  refreshLim();
-  return data;
-}
+async function runScreener(){const el=document.getElementById('pickStatus');if(el)el.innerHTML='<span class="spin"></span>';let all={};for(let i=0;i<U.length;i+=60){Object.assign(all,await loadQ(U.slice(i,i+60)));await new Promise(r=>setTimeout(r,80))}allQ=all;const pool=Object.values(all).filter(q=>{if(!q||q.price<=0||q.prevClose<=0)return false;if(q.name.includes('ST')||q.name.includes('退市'))return false;if(q.volume<=0||q.amount<500||q.changePct<-3||q.changePct>=9.8)return false;return true});const fast=pool.map(q=>({q,...fastScore(q)})).sort((a,b)=>b.score-a.score);const scored=[];for(const item of fast.slice(0,20)){const d=await detailScore(item.q.code,{score:item.score,reasons:item.reasons});scored.push({q:item.q,score:d.score,reasons:d.reasons});await new Promise(r=>setTimeout(r,60))}scored.sort((a,b)=>b.score-a.score);const today=new Date().toISOString().split('T')[0];const mk=s=>({code:s.q.code,name:s.q.name,score:s.score,price:s.q.price,changePct:s.q.changePct,turnover:s.q.turnover,amount:s.q.amount,reasons:s.reasons.slice(0,4)});const data={date:today,featured:scored.slice(0,2).map(mk),candidates:scored.slice(2,5).map(mk),savedAt:Date.now()};const hist=JSON.parse(localStorage.getItem('as_h')||'[]');localStorage.setItem('as_h',JSON.stringify(hist.filter(h=>h.date!==today&&h.savedAt>Date.now()-30*86400000).concat([data])));localStorage.setItem('as_today',JSON.stringify(data));if(el)el.innerHTML=`<span style="color:var(--up)">●</span> ${data.featured.length+data.candidates.length}只`;renderPicks(data);refreshLim();return data}
 
-// ═══ 渲染函数 ═══
-async function refreshIdx(){
-  const r=await loadQ(['000001','399001','399006']);
-  const items=[{k:'000001',l:'上证指数'},{k:'399001',l:'深证成指'},{k:'399006',l:'创业板指'}];
-  document.getElementById('idxBox').innerHTML=items.map(it=>{const d=r[it.k];if(!d)return`<div class="c idx"><div class="il">${it.l}</div><div class="iv muted">--</div></div>`;const u=d.changePct>=0;return`<div class="c idx"><div class="il">${it.l}</div><div class="iv">${fmtN(d.price)}</div><div class="ic ${u?'up':'dn'}">${u?'▲':'▼'}${Math.abs(d.changePct).toFixed(2)}%</div></div>`}).join('');
-  document.getElementById('clock').textContent=new Date().toLocaleTimeString('zh-CN');
-}
+async function refreshIdx(){const r=await loadQ(['000001','399001','399006']);const items=[{k:'000001',l:'上证指数'},{k:'399001',l:'深证成指'},{k:'399006',l:'创业板指'}];document.getElementById('idxBox').innerHTML=items.map(it=>{const d=r[it.k];if(!d)return`<div class="c idx"><div class="il">${it.l}</div><div class="iv muted">--</div></div>`;const u=d.changePct>=0;return`<div class="c idx"><div class="il">${it.l}</div><div class="iv">${fmtN(d.price)}</div><div class="ic ${u?'up':'dn'}">${u?'▲':'▼'}${Math.abs(d.changePct).toFixed(2)}%</div></div>`}).join('');document.getElementById('clock').textContent=new Date().toLocaleTimeString('zh-CN')}
 
-async function refreshLim(){
-  let all={};for(let i=0;i<U.length;i+=60){Object.assign(all,await loadQ(U.slice(i,i+60)));await new Promise(r=>setTimeout(r,80))}
-  const lims=[];
-  for(const q of Object.values(all)){if(!q||q.price<=0||q.prevClose<=0)continue;const lp=q.prevClose*1.10,prox=q.price/lp;if(prox>=.94)lims.push({...q,lp,isUp:prox>=.998})}
-  lims.sort((a,b)=>(b.isUp?1:0)-(a.isUp?1:0)||b.changePct-a.changePct);
-  const badge=document.getElementById('limBadge');if(badge)badge.textContent=lims.length+'只';
-  const box=document.getElementById('limBox');if(!box)return;
-  if(!lims.length){box.innerHTML='<div class="empty">暂无涨停</div>';return}
-  box.innerHTML=lims.slice(0,15).map(q=>`<div class="lim"><div class="ln">${q.name}</div><div class="lc">${q.code}</div>${q.isUp?'<span class="lb">涨停</span>':''}<div class="lp">${q.price.toFixed(2)}</div><div class="ld">涨停价 ${q.lp.toFixed(2)}</div></div>`).join('');
-}
+async function refreshLim(){let all={};for(let i=0;i<U.length;i+=60){Object.assign(all,await loadQ(U.slice(i,i+60)));await new Promise(r=>setTimeout(r,80))}const lims=[];for(const q of Object.values(all)){if(!q||q.price<=0||q.prevClose<=0)continue;const lp=q.prevClose*1.10,prox=q.price/lp;if(prox>=.94)lims.push({...q,lp,isUp:prox>=.998})}lims.sort((a,b)=>(b.isUp?1:0)-(a.isUp?1:0)||b.changePct-a.changePct);const badge=document.getElementById('limBadge');if(badge)badge.textContent=lims.length+'只';const box=document.getElementById('limBox');if(!box)return;if(!lims.length){box.innerHTML='<div class="empty">暂无涨停</div>';return}box.innerHTML=lims.slice(0,20).map(q=>`<div class="lim"><div class="ln">${q.name}</div><div class="lc">${q.code}</div>${q.isUp?'<span class="lb">涨停</span>':''}<div class="lp">${q.price.toFixed(2)}</div><div class="ld">涨停价 ${q.lp.toFixed(2)}</div></div>`).join('')}
 
-function renderPicks(data){
-  const el=document.getElementById('pkBox');
-  if(!data){const s=JSON.parse(localStorage.getItem('as_today')||'null');if(s)data=s;else{el.innerHTML='<div class="empty">加载中...</div>';return}}
-  const all=[...(data.featured||[]),...(data.candidates||[])];
-  if(!all.length){el.innerHTML='<div class="empty">暂无数据</div>';return}
-  el.innerHTML=all.map((s,i)=>{const ft=i<(data.featured||[]).length;const cc=s.changePct>=0?'up':'dn';
-    return`<div class="pk ${ft?'ft':''}" style="margin-bottom:6px"><div class="pn"><span>${ft?'🌟 ':''}${s.name}</span><span class="sb ${ft?'gd':''}">${s.score}</span></div><div class="pp">买入：<b>${s.price.toFixed(2)}</b> <span class="${cc}" style="font-size:10px">${s.changePct>=0?'+':''}${s.changePct.toFixed(1)}%</span></div><div class="ps"><div><div class="sl">换手</div><div class="sv blue">${s.turnover}%</div></div><div><div class="sl">成交额</div><div class="sv cy">${fmtVol(s.amount)}</div></div></div><div class="pt">${(s.reasons||[]).slice(0,3).map(r=>`<span>${r}</span>`).join('')}</div></div>`;
-  }).join('');
-  renderPicksPage(data);
-}
+function renderPicks(data){const el=document.getElementById('pkBox');if(!data){const s=JSON.parse(localStorage.getItem('as_today')||'null');if(s)data=s;else{el.innerHTML='<div class="empty">加载中...</div>';return}}const all=[...(data.featured||[]),...(data.candidates||[])];if(!all.length){el.innerHTML='<div class="empty">暂无数据</div>';return}el.innerHTML=all.map((s,i)=>{const ft=i<(data.featured||[]).length;const cc=s.changePct>=0?'up':'dn';return`<div class="pk ${ft?'ft':''}" style="margin-bottom:8px"><div class="pn"><span>${ft?'🌟 ':''}${s.name}</span><span class="sb ${ft?'gd':''}">${s.score}</span></div><div class="pp">买入：<b>${s.price.toFixed(2)}</b> <span class="${cc}" style="font-size:11px">${s.changePct>=0?'+':''}${s.changePct.toFixed(1)}%</span></div><div class="ps"><div><div class="sl">换手</div><div class="sv blue">${s.turnover}%</div></div><div><div class="sl">成交额</div><div class="sv cy">${fmtVol(s.amount)}</div></div></div><div class="pt">${(s.reasons||[]).slice(0,3).map(r=>`<span>${r}</span>`).join('')}</div></div>`}).join('');renderPicksPage(data)}
 
-function renderPicksPage(data){
-  const el=document.getElementById('picksAll');if(!el)return;
-  if(!data){const s=JSON.parse(localStorage.getItem('as_today')||'null');data=s}
-  if(!data){el.innerHTML='<div class="empty">暂无数据</div>';return}
-  const ft=(data.featured||[]),cd=(data.candidates||[]);
-  let h='';
-  if(ft.length)h+=`<div class="c" style="grid-column:1/-1"><div class="ct" style="font-size:13px"><span>🌟 今日精选 · ${data.date}</span></div><div class="row r2" style="margin:0">${ft.map(s=>pickCard(s,true)).join('')}</div></div>`;
-  if(cd.length)h+=`<div class="c" style="grid-column:1/-1"><div class="ct" style="font-size:13px"><span>○ 候选关注</span></div><div class="row r3" style="margin:0">${cd.map(s=>pickCard(s,false)).join('')}</div></div>`;
-  el.innerHTML=h;
-}
+function renderPicksPage(data){const el=document.getElementById('picksAll');if(!el)return;if(!data){const s=JSON.parse(localStorage.getItem('as_today')||'null');data=s}if(!data){el.innerHTML='<div class="empty">暂无数据</div>';return}const ft=(data.featured||[]),cd=(data.candidates||[]);let h='';if(ft.length)h+=`<div class="c" style="grid-column:1/-1"><div class="ct" style="font-size:16px"><span>🌟 今日精选 · ${data.date}</span></div><div class="row r2" style="margin:0">${ft.map(s=>pickCard(s,true)).join('')}</div></div>`;if(cd.length)h+=`<div class="c" style="grid-column:1/-1"><div class="ct" style="font-size:16px"><span>○ 候选关注</span></div><div class="row r3" style="margin:0">${cd.map(s=>pickCard(s,false)).join('')}</div></div>`;el.innerHTML=h}
 
-function pickCard(s,ft){
-  const cc=s.changePct>=0?'up':'dn';
-  return`<div class="pk ${ft?'ft':''}"><div class="pn"><span>${ft?'🌟 ':''}${s.name}</span><span class="sb ${ft?'gd':''}">${s.score}</span></div><div class="pp">买入：<b>${s.price.toFixed(2)}</b> <span class="${cc}" style="font-size:10px">${s.changePct>=0?'+':''}${s.changePct.toFixed(1)}%</span></div><div class="ps"><div><div class="sl">换手</div><div class="sv blue">${s.turnover}%</div></div><div><div class="sl">成交额</div><div class="sv cy">${fmtVol(s.amount)}</div></div><div><div class="sl">评分</div><div class="sv gold">${s.score}</div></div></div><div class="pt">${(s.reasons||[]).map(r=>`<span>${r}</span>`).join('')}</div></div>`;
-}
+function pickCard(s,ft){const cc=s.changePct>=0?'up':'dn';return`<div class="pk ${ft?'ft':''}"><div class="pn"><span>${ft?'🌟 ':''}${s.name}</span><span class="sb ${ft?'gd':''}">${s.score}</span></div><div class="pp">买入：<b>${s.price.toFixed(2)}</b> <span class="${cc}" style="font-size:11px">${s.changePct>=0?'+':''}${s.changePct.toFixed(1)}%</span></div><div class="ps"><div><div class="sl">换手</div><div class="sv blue">${s.turnover}%</div></div><div><div class="sl">成交额</div><div class="sv cy">${fmtVol(s.amount)}</div></div><div><div class="sl">评分</div><div class="sv gold">${s.score}</div></div></div><div class="pt">${(s.reasons||[]).map(r=>`<span>${r}</span>`).join('')}</div></div>`}
 
-async function refreshWatch(){
-  const codes=getWatch();if(!codes.length)return;
-  const r=await loadQ(codes);
-  const render=(tb)=>{tb.innerHTML=codes.map(c=>{const q=r[c];if(!q)return'';const u=q.changePct>=0;return`<tr><td class="cy" style="font-family:monospace">${c}</td><td style="font-weight:600">${q.name}</td><td class="${u?'up':'dn'}" style="font-weight:700">${q.price.toFixed(2)}</td><td class="${u?'up':'dn'}" style="font-family:monospace;font-size:10px">${u?'+':''}${q.changePct.toFixed(2)}%</td><td class="muted">${fmtVol(q.amount)}</td><td class="muted">${q.turnover}%</td></tr>`}).join('')};
-  const t1=document.getElementById('watchTb');if(t1)render(t1);
-  const t2=document.getElementById('watchTb2');if(t2)render(t2);
-}
+async function refreshWatch(){const codes=getWatch();if(!codes.length)return;const r=await loadQ(codes);const render=(tb)=>{tb.innerHTML=codes.map(c=>{const q=r[c];if(!q)return'';const u=q.changePct>=0;return`<tr><td class="cy" style="font-family:monospace">${c}</td><td style="font-weight:600">${q.name}</td><td class="${u?'up':'dn'}" style="font-weight:700">${q.price.toFixed(2)}</td><td class="${u?'up':'dn'}" style="font-family:monospace;font-size:12px">${u?'+':''}${q.changePct.toFixed(2)}%</td><td class="muted">${fmtVol(q.amount)}</td><td class="muted">${q.turnover}%</td></tr>`}).join('')};const t1=document.getElementById('watchTb');if(t1)render(t1);const t2=document.getElementById('watchTb2');if(t2)render(t2)}
 
-async function renderPerfBox(){
-  const hist=JSON.parse(localStorage.getItem('as_h')||'[]');const el=document.getElementById('perfBox');if(!el||!hist.length){if(el)el.innerHTML='<div class="empty" style="font-size:11px">暂无数据</div>';return}
-  let t=0,w=0;hist.forEach(h=>[...(h.featured||[]),...(h.candidates||[])].forEach(s=>{t++;const q=allQ[s.code];if(q&&s.price>0&&((q.price-s.price)/s.price)>0)w++}));
-  const wr=t>0?(w/t*100).toFixed(0):0;
-  el.innerHTML=`<div class="pf"><div class="fl">选股</div><div class="fv cy">${t}</div><div class="fs">${hist.length}天</div></div><div class="pf"><div class="fl">胜率</div><div class="fv ${+wr>=50?'up':'dn'}">${wr}%</div><div class="fs">${w}涨${t-w}跌</div></div><div class="pf" style="cursor:pointer" onclick="openHist()"><div class="fl">详情</div><div class="fv gold">→</div><div class="fs">点击查看</div></div>`;
-}
+async function renderPerfBox(){const hist=JSON.parse(localStorage.getItem('as_h')||'[]');const el=document.getElementById('perfBox');if(!el||!hist.length){if(el)el.innerHTML='<div class="empty">暂无数据</div>';return}let t=0,w=0;hist.forEach(h=>[...(h.featured||[]),...(h.candidates||[])].forEach(s=>{t++;const q=allQ[s.code];if(q&&s.price>0&&((q.price-s.price)/s.price)>0)w++}));const wr=t>0?(w/t*100).toFixed(0):0;el.innerHTML=`<div class="pf"><div class="fl">选股</div><div class="fv cy">${t}</div><div class="fs">${hist.length}天</div></div><div class="pf"><div class="fl">胜率</div><div class="fv ${+wr>=50?'up':'dn'}">${wr}%</div><div class="fs">${w}涨${t-w}跌</div></div><div class="pf" style="cursor:pointer" onclick="openHist()"><div class="fl">详情</div><div class="fv gold">→</div><div class="fs">点击查看</div></div>`}
 
-// ═══ 复盘弹层 ═══
 function openHist(){document.getElementById('histPanel').classList.add('show');renderHistPanel()}
 function closeHist(){document.getElementById('histPanel').classList.remove('show')}
-function renderHistPanel(){
-  const el=document.getElementById('histContent');const hist=JSON.parse(localStorage.getItem('as_h')||'[]');
-  if(!hist.length){el.innerHTML='<div class="empty" style="padding:40px">暂无历史数据</div>';return}
-  let t=0,w=0,l=0,tc=0;const dd=[];
-  hist.forEach(h=>[...(h.featured||[]),...(h.candidates||[])].forEach(s=>{t++;const q=allQ[s.code];const cur=q?q.price:s.price;const chg=s.price>0?((cur-s.price)/s.price*100):0;tc+=chg;if(chg>0)w++;else if(chg<0)l++;dd.push({...s,date:h.date,cur,chg})}));
-  const wr=t>0?(w/t*100).toFixed(1):0;const ac=t>0?(tc/t).toFixed(2):0;
-  el.innerHTML=`<div class="pf-row" style="margin-bottom:14px"><div class="pf"><div class="fl">总选股</div><div class="fv cy">${t}</div><div class="fs">${hist.length}天</div></div><div class="pf"><div class="fl">胜率</div><div class="fv ${+wr>=50?'up':'dn'}">${wr}%</div><div class="fs">${w}涨${l}跌</div></div><div class="pf"><div class="fl">均涨幅</div><div class="fv ${+ac>=0?'up':'dn'}">${+ac>=0?'+':''}${ac}%</div></div></div><div class="c" style="overflow-x:auto"><div class="dt-head"><span>日期</span><span>代码</span><span>名称</span><span>买入</span><span>现价</span><span>涨幅</span><span>盈亏</span></div>${dd.sort((a,b)=>b.date.localeCompare(a.date)).map(d=>{const cc=d.chg>=0?'up':'dn';return`<div class="dt-row"><span class="muted">${d.date.slice(5)}</span><span class="cy" style="font-family:monospace">${d.code}</span><span style="font-weight:600">${d.name}</span><span class="up" style="font-family:monospace">${d.price.toFixed(1)}</span><span class="${cc}" style="font-family:monospace">${d.cur.toFixed(1)}</span><span class="${cc}" style="font-family:monospace;font-weight:700">${d.chg>=0?'+':''}${d.chg.toFixed(1)}%</span><span class="${cc}" style="font-weight:700">${d.chg>=0?'盈':'亏'}</span></div>`}).join('')}</div>`;
-}
+function renderHistPanel(){const el=document.getElementById('histContent');const hist=JSON.parse(localStorage.getItem('as_h')||'[]');if(!hist.length){el.innerHTML='<div class="empty" style="padding:40px">暂无历史数据</div>';return}let t=0,w=0,l=0,tc=0;const dd=[];hist.forEach(h=>[...(h.featured||[]),...(h.candidates||[])].forEach(s=>{t++;const q=allQ[s.code];const cur=q?q.price:s.price;const chg=s.price>0?((cur-s.price)/s.price*100):0;tc+=chg;if(chg>0)w++;else if(chg<0)l++;dd.push({...s,date:h.date,cur,chg})}));const wr=t>0?(w/t*100).toFixed(1):0;const ac=t>0?(tc/t).toFixed(2):0;el.innerHTML=`<div class="pf-row" style="margin-bottom:16px"><div class="pf"><div class="fl">总选股</div><div class="fv cy">${t}</div><div class="fs">${hist.length}天</div></div><div class="pf"><div class="fl">胜率</div><div class="fv ${+wr>=50?'up':'dn'}">${wr}%</div><div class="fs">${w}涨${l}跌</div></div><div class="pf"><div class="fl">均涨幅</div><div class="fv ${+ac>=0?'up':'dn'}">${+ac>=0?'+':''}${ac}%</div></div></div><div class="c" style="overflow-x:auto"><div class="dt-head"><span>日期</span><span>代码</span><span>名称</span><span>买入</span><span>现价</span><span>涨幅</span><span>盈亏</span></div>${dd.sort((a,b)=>b.date.localeCompare(a.date)).map(d=>{const cc=d.chg>=0?'up':'dn';return`<div class="dt-row"><span class="muted">${d.date.slice(5)}</span><span class="cy" style="font-family:monospace">${d.code}</span><span style="font-weight:600">${d.name}</span><span class="up" style="font-family:monospace">${d.price.toFixed(1)}</span><span class="${cc}" style="font-family:monospace">${d.cur.toFixed(1)}</span><span class="${cc}" style="font-family:monospace;font-weight:700">${d.chg>=0?'+':''}${d.chg.toFixed(1)}%</span><span class="${cc}" style="font-weight:700">${d.chg>=0?'盈':'亏'}</span></div>`}).join('')}</div>`}
 
-// ═══ 导航 ═══
-function go(pg){
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
-  const el=document.getElementById('pg-'+pg);if(el)el.classList.add('on');
-  document.querySelectorAll('.side .nv').forEach((n,i)=>{const ps=['dash','picks','mono','sets'];n.classList.toggle('on',ps[i]===pg)});
-  if(pg==='dash'){refreshIdx();refreshLim();renderPerfBox()}
-  if(pg==='picks'){const d=JSON.parse(localStorage.getItem('as_today')||'null');renderPicksPage(d)}
-  if(pg==='mono')refreshWatch();
-}
+function go(pg){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));const el=document.getElementById('pg-'+pg);if(el)el.classList.add('on');document.querySelectorAll('.side .nv').forEach((n,i)=>{const ps=['dash','picks','mono','sets'];n.classList.toggle('on',ps[i]===pg)});if(pg==='dash'){refreshIdx();refreshLim();renderPerfBox()}if(pg==='picks'){const d=JSON.parse(localStorage.getItem('as_today')||'null');renderPicksPage(d)}if(pg==='mono')refreshWatch()}
 
-// ═══ 工具 ═══
 function fmtN(n){return typeof n!=='number'||isNaN(n)?'--':n.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function fmtVol(v){v=+v;if(isNaN(v)||v<=0)return'-';if(v>=10000)return(v/10000).toFixed(1)+'万';return v.toFixed(0)}
 function getWatch(){return JSON.parse(localStorage.getItem('as_w')||'["600519","000858","002594","002475","601318"]')}
@@ -483,27 +346,9 @@ function setWatch(c){localStorage.setItem('as_w',JSON.stringify(c))}
 function addWatch(){const inp=document.getElementById('addCode');const c=inp.value.trim();if(!c||!/^\d{6}$/.test(c))return;const w=getWatch();if(!w.includes(c)){w.push(c);setWatch(w)}inp.value='';refreshWatch()}
 function addWatch2(){const inp=document.getElementById('addCode2');const c=inp.value.trim();if(!c||!/^\d{6}$/.test(c))return;const w=getWatch();if(!w.includes(c)){w.push(c);setWatch(w)}inp.value='';refreshWatch()}
 
-// ═══ 自动刷新 ═══
-function startAuto(){
-  setInterval(()=>{if(!document.getElementById('histPanel').classList.contains('show'))refreshIdx()},3000);
-  setInterval(()=>{if(!document.getElementById('histPanel').classList.contains('show'))refreshLim()},10000);
-  setInterval(()=>{if(!document.getElementById('histPanel').classList.contains('show'))refreshWatch()},5000);
-  setInterval(()=>renderPerfBox(),30000);
-  setInterval(()=>{const s=JSON.parse(localStorage.getItem('as_today')||'null');const t=new Date().toISOString().split('T')[0];if(!s||s.date!==t)runScreener()},60000);
-}
+function startAuto(){setInterval(()=>{if(!document.getElementById('histPanel').classList.contains('show'))refreshIdx()},3000);setInterval(()=>{if(!document.getElementById('histPanel').classList.contains('show'))refreshLim()},10000);setInterval(()=>{if(!document.getElementById('histPanel').classList.contains('show'))refreshWatch()},5000);setInterval(()=>renderPerfBox(),30000);setInterval(()=>{const s=JSON.parse(localStorage.getItem('as_today')||'null');const t=new Date().toISOString().split('T')[0];if(!s||s.date!==t)runScreener()},60000)}
 
-// ═══ 初始化 ═══
-async function init(){
-  await refreshIdx();
-  refreshLim();refreshWatch();renderPerfBox();
-  const saved=JSON.parse(localStorage.getItem('as_today')||'null');
-  const today=new Date().toISOString().split('T')[0];
-  if(saved&&saved.date===today){
-    renderPicks(saved);
-    const el=document.getElementById('pickStatus');if(el)el.innerHTML=`<span style="color:var(--up)">●</span> ${saved.featured.length+saved.candidates.length}只`;
-  }else{await runScreener()}
-  startAuto();
-}
+async function init(){await refreshIdx();refreshLim();refreshWatch();renderPerfBox();const saved=JSON.parse(localStorage.getItem('as_today')||'null');const today=new Date().toISOString().split('T')[0];if(saved&&saved.date===today){renderPicks(saved);const el=document.getElementById('pickStatus');if(el)el.innerHTML=`<span style="color:var(--up)">●</span> ${saved.featured.length+saved.candidates.length}只`}else{await runScreener()}startAuto()}
 init();
 </script>
 </body>
